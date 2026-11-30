@@ -1,0 +1,37 @@
+# Direction finds the look for a task before it's built. It starts when a task is set `direct`.
+# `catch-up` starts the run from upstream's branch as it stands, so the directions are made around
+# the game as it is now. `directions` makes three working directions with the person's own design
+# skills, hands the owner a card to pick one (or a mix, or none), writes the pick on the task, and
+# sets the task `asked`, so Shape writes the brief with the look settled and Plan and Build make it.
+# Nothing lands from this workflow: its mocks stay on the run's branch, which later runs read.
+orison-workflow: 2
+work-folder: .orison-work/{run}
+concurrency:
+  - key: "direction:{task.number}"
+    when-taken: skip
+on:
+  - status: direct
+run:
+  goal: |
+    Find the look for task {task.number}, "{task.title}": three working directions, the owner's
+    pick, and the pick written on the task for the build.
+
+    {task.notes}
+
+    Its links: {task.links}
+phases:
+  - id: catch-up
+    kind: command
+    sandbox: none
+    program: catch-up.sh
+    after: [directions]
+  - id: directions
+    model: opus
+    effort: high
+    advisor: fable
+    sandbox: none
+    sets: [asked, approved]
+    sets-on: own
+    waits-on: [pick]
+  - id: pick
+    kind: operator

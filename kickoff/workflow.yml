@@ -1,0 +1,46 @@
+# Kickoff takes a whitepaper to a running project. It starts when a task is set `kickoff`, with
+# the whitepaper in its notes or at a path they name. `discover` reads it, interviews the owner
+# (user stories first, at most five cards, or none on autopilot) and writes the product docs:
+# spec, stack, phases, timeline and decisions. `approve` asks the owner once. `launch` turns the
+# timeline into milestone asks, chained so each starts when the one before ships; the first is
+# set `approved`, so Plan cuts it at once. The docs land with the first milestone's first slice.
+orison-workflow: 2
+work-folder: .orison-work/{run}
+concurrency:
+  - key: "kickoff:{task.number}"
+    when-taken: skip
+on:
+  - status: kickoff
+run:
+  goal: |
+    Kick off the project in task {task.number}, "{task.title}": read the owner's whitepaper,
+    interview them, write the product docs, and on their yes start building it to a finished,
+    production-ready product.
+
+    {task.notes}
+phases:
+  - id: catch-up
+    kind: command
+    sandbox: none
+    program: catch-up.sh
+    after: [discover]
+  - id: discover
+    model: opus
+    effort: high
+    advisor: fable
+    sandbox: none
+    waits-on: [ask]
+    outputs: {summary: docs/product/README.md}
+    after: [approve]
+  - id: approve
+    kind: operator
+    after: [launch]
+  - id: launch
+    model: opus
+    effort: medium
+    sandbox: none
+    creates: true
+    sets: [approved, queued, building, direct]
+    sets-on: own
+  - id: ask
+    kind: operator

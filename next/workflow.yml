@@ -1,0 +1,22 @@
+# Next starts the following milestone: when the one a queued milestone depends on ships, it is
+# set `approved`, so Plan cuts it.
+orison-workflow: 2
+work-folder: .orison-work/{run}
+concurrency:
+  - key: "next:{task.number}"
+    when-taken: skip
+on:
+  - linked-status: {link: depends-on, status: shipped}
+    when:
+      status: [queued]
+run:
+  goal: |
+    Start milestone {task.number}, "{task.title}": the milestone before it shipped.
+
+    Its links: {task.links}
+phases:
+  - id: start
+    model: sonnet
+    effort: low
+    sets: [approved, direct]
+    sets-on: own
