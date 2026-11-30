@@ -43,9 +43,10 @@ slots=$cores
 [ "$mem_gb" -gt 0 ] && [ $((mem_gb / 4)) -lt "$slots" ] && slots=$((mem_gb / 4))
 [ "$slots" -ge 1 ] 2>/dev/null || slots=1
 project=$(dirname "$("$ORISON_UPSTREAM" project 2>/dev/null)")
-# Builds past catch-up and working; runs waiting on a card use no cores.
+# Builds past catch-up and working; runs waiting on a card use no cores. A build whose seat has printed
+# nothing for ten minutes reads `quiet (` instead of `working (`, often a long test run, so both count.
 building() {
-	(cd "$project" && "$(command -v orison || echo "$HOME/.local/bin/orison")" status) | grep -E 'run-[0-9]+ \(build\).*: working \(' | grep -cv 'working (catch-up'
+	(cd "$project" && "$(command -v orison || echo "$HOME/.local/bin/orison")" status) | grep -E 'run-[0-9]+ \(build\).*: (working|quiet) \(' | grep -Ecv '(working|quiet) \(catch-up'
 }
 # One slice decides at a time, and keeps the lock a few seconds past its exit so the engine has moved
 # it into `build`, where the next one counts it. ponytail: no lock where flock is missing (macOS), so

@@ -82,11 +82,11 @@ A change to the release's product-engineering, asked for by the owner:
 
 ## The crew (this pack's roles)
 
-Each role is a phase with the person's own skills. Models are named by alias (`opus`, `sonnet`, `fable`), so each step gets the newest of that family the person has. Fable is only ever an advisor: when it is busy or missing, the worker goes on alone.
+Each role is a phase with the person's own skills. Models are named by alias (`opus`, `sonnet`, `fable`), so each step gets the newest of that family the person has. Fable is only ever an advisor: the worker does the work, and consults it.
 
 | Role | Where | Model | Skills |
 |---|---|---|---|
-| Tech lead | Shape, Plan | Opus, Fable advisor | superpowers brainstorming, writing-plans |
+| Tech lead | Shape, Plan, Kickoff | Opus, Fable advisor | superpowers brainstorming, writing-plans |
 | Frontend designer | Direction, and Build for UI slices | Opus, Fable advisor | impeccable, ui-ux-pro-max, frontend-design |
 | Backend engineer | Build for data, service and API slices | Opus, Fable advisor | superpowers test-driven-development, ponytail |
 | QA | Build's check (Sonnet) and try-it (Opus) | no advisor | superpowers verification-before-completion, impeccable audit, pr-review-toolkit when installed |
@@ -106,4 +106,4 @@ Set a task `kickoff` with the owner's whitepaper in its notes (or a path to it).
 
 New UI always gets a direction first: when an ask or a milestone adds a new page or screen, builds a UI from scratch, or changes the look as a whole, and no direction is chosen yet, it goes to `direct`. The designer makes three working directions with impeccable, ui-ux-pro-max and frontend-design, the owner picks (on autopilot the designer picks and records why), and only then is it planned and built.
 
-`docs/product/decisions.md` is the project's memory: every phase reads it first, and adds each call later work must follow.
+`docs/product/decisions.md` is the project's memory: Shape, Plan, Kickoff, Direction, build and debug read it first, and add each call later work must follow.
